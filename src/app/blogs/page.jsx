@@ -30,13 +30,15 @@ export default function BlogPage() {
 ]
 
   return (
-    <div>
-      <p>Blogs </p>
-      <ul>
-        {blogs.map(blog=><li key={blog.id}>
-          <Link href={`/blogs/${blog.id}`}>{blog.titel}</Link>
-          </li>)}
-      </ul>
+     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto px-5 py-10">
+      {blogs.map((blog) => (
+        <Link key={blog.id} href={`/blogs/${blog.id}`}>
+          <div className="bg-white transition-colors rounded-lg p-6 shadow-lg cursor-pointer">
+            <h2 className="text-xl font-bold mb-2 text-black">{blog.titel}</h2>
+            <p className="text-gray-900  ">{blog.description}</p>
+          </div>
+        </Link>
+      ))}
     </div>
   )
 }

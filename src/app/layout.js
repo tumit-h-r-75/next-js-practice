@@ -1,12 +1,16 @@
-import { Poppins } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-const Poppinss = Poppins({
+const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata = {
@@ -17,12 +21,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${Poppinss.variable} antialiased`}>
-        <Navbar />
-        <main className="min-h-screen max-w-full mx-auto bg-gray-800 text-white px-5 grid place-content-center place-items-center">
-          <div className="max-w-7xl mx-auto">{children}</div>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <Navbar></Navbar>
+        <main className="min-h-screen max-w-full mx-auto bg-gray-800 text-white px-5 place-content-center place-items-center">
+          <div className="max-w-7xl mx-auto">
+            {children}
+          </div>
         </main>
-        <Footer />
+        <Footer></Footer>
       </body>
     </html>
   );

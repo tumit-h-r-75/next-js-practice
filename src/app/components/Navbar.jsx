@@ -18,6 +18,9 @@ export default function Navbar() {
                     <Link href="/About/address">
                     <li>address</li>
                     </Link>
+                    <Link href="/blogs">
+                    <li>Blogs</li>
+                    </Link>
                     {/* <li><a href={'/'}>Home</a></li>
                     <li><a href={'/Services'}>Services</a></li>
                     <li><a href={'/About'}>About</a></li>
